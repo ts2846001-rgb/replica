@@ -1,0 +1,120 @@
+@import "nativewind";
+@import "./replica/design/tokens.css";
+
+@theme {
+  /* Colors are imported from tokens.css as CSS custom properties */
+  /* NativeWind v4 will read them via the theme config in tailwind.config.ts */
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-sans;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent-primary ring-offset-2 ring-offset-bg-primary;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-primary;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-secondary rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-primary;
+  }
+}
+
+@layer utilities {
+  /* Safe area utilities */
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left { padding-left: env(safe-area-inset-left); }
+  .safe-right { padding-right: env(safe-area-inset-right); }
+
+  /* Text utilities using tokens */
+  .text-display-lg { @apply text-[48px] leading-[56px] font-bold tracking-[-0.02em]; }
+  .text-display-md { @apply text-[40px] leading-[48px] font-bold tracking-[-0.02em]; }
+  .text-display-sm { @apply text-[32px] leading-[40px] font-bold tracking-[-0.01em]; }
+  .text-headline-lg { @apply text-[24px] leading-[32px] font-bold tracking-[-0.01em]; }
+  .text-headline-md { @apply text-[20px] leading-[28px] font-semibold tracking-[-0.01em]; }
+  .text-headline-sm { @apply text-[18px] leading-[26px] font-semibold; }
+  .text-title-lg { @apply text-[16px] leading-[24px] font-semibold; }
+  .text-title-md { @apply text-[14px] leading-[20px] font-semibold tracking-[0.01em]; }
+  .text-body-lg { @apply text-[16px] leading-[24px] font-normal; }
+  .text-body-md { @apply text-[14px] leading-[20px] font-normal; }
+  .text-body-sm { @apply text-[12px] leading-[16px] font-normal tracking-[0.02em]; }
+  .text-caption { @apply text-[11px] leading-[16px] font-medium tracking-[0.05em] uppercase; }
+  .text-mono-md { @apply text-[14px] leading-[20px] font-normal font-mono; }
+  .text-mono-sm { @apply text-[12px] leading-[16px] font-normal font-mono; }
+
+  /* Animation utilities */
+  .animate-skeleton {
+    animation: skeleton var(--motion-skeleton-duration) var(--motion-skeleton-easing) infinite;
+  }
+  @keyframes skeleton {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-download-ring {
+    animation: download-ring var(--motion-download-ring-duration) var(--motion-download-ring-easing) infinite;
+  }
+  @keyframes download-ring {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-player-expand {
+    animation: player-expand var(--motion-player-expand-duration) var(--motion-player-expand-easing);
+  }
+  @keyframes player-expand {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-sheet-enter {
+    animation: sheet-enter var(--motion-sheet-duration) var(--motion-sheet-easing);
+  }
+  @keyframes sheet-enter {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in var(--motion-transition-duration) var(--motion-transition-easing);
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-slide-up {
+    animation: slide-up var(--motion-transition-duration) var(--motion-transition-easing);
+  }
+  @keyframes slide-up {
+    from { transform: translateY(8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
